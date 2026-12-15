@@ -2,6 +2,26 @@
 (function () {
   "use strict";
 
+  /* Sticky mobile CTA: every page routes mobile visitors to Zalo or the lead form */
+  if (!document.querySelector(".sticky-cta")) {
+    var bar = document.createElement("div");
+    bar.className = "sticky-cta";
+    var onHome = /(^|\/)index\.html$/.test(location.pathname) || /\/$/.test(location.pathname);
+    var zalo = document.createElement("a");
+    zalo.className = "s-zalo";
+    zalo.href = "https://zalo.me/0369441399";
+    zalo.target = "_blank";
+    zalo.rel = "noopener";
+    zalo.textContent = "Chat Zalo";
+    var lead = document.createElement("a");
+    lead.className = "s-lead";
+    lead.href = onHome ? "#dang-ky" : "index.html#dang-ky";
+    lead.textContent = "Đăng ký tư vấn miễn phí";
+    bar.appendChild(zalo);
+    bar.appendChild(lead);
+    document.body.appendChild(bar);
+  }
+
   /* Mobile nav */
   var btn = document.querySelector(".menu-btn");
   var links = document.querySelector(".nav-links");

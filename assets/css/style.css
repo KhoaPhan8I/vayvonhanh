@@ -147,3 +147,10 @@ footer a:hover{color:#fff}
   .form-card{padding:22px}
   .detail{padding:20px}
 }
+
+/* Sticky mobile CTA bar (injected by main.js on every page) */
+.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(14,42,71,.97);border-top:1px solid rgba(255,255,255,.15);box-shadow:0 -6px 18px rgba(0,0,0,.18)}
+.sticky-cta a{flex:1;text-align:center;text-decoration:none;font-weight:700;font-size:.92rem;padding:11px 8px;border-radius:10px}
+.sticky-cta .s-zalo{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.sticky-cta .s-lead{background:var(--gold);color:#231603}
+@media (max-width:760px){.sticky-cta{display:flex}body{padding-bottom:70px}}
