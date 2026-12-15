@@ -50,12 +50,14 @@
      leads are queued in localStorage ("lead_queue") and shown as a JSON
      line the operator copies into website/leads.jsonl (or POSTs to a
      backend endpoint when LEAD_ENDPOINT is configured). */
-  /* Realtime lead delivery: free FormSubmit AJAX endpoint forwards each
-     valid lead to owner inbox instantly (first submit needs one-click
-     activation email). localStorage queue + [LEAD_JSONL] console remain
-     as offline fallback. */
+  /* Realtime lead delivery: Web3Forms POST forwards each valid lead to
+     khoaphanofficial@gmail.com (250 submissions/month free; access key is
+     public by design). FormSubmit was retired 2026-12-15 because its origin
+     stopped answering confirmation + submission requests (HTTP 522/timeout).
+     localStorage queue + [LEAD_JSONL] console remain as offline fallback. */
   var VN_PHONE_RE = /^(0)(3[2-9]|5[2689]|7[06-9]|8[1-9]|9[0-9])[0-9]{7}$/;
-  var LEAD_ENDPOINT = "https://formsubmit.co/ajax/khoaphanofficial@gmail.com";
+  var LEAD_ENDPOINT = "https://api.web3forms.com/submit";
+  var WEB3FORMS_ACCESS_KEY = "e1a1fbe2-ea42-43e9-8bd6-f8791fffd50b";
 
   function normalizePhone(v) {
     return (v || "").replace(/[\s.]/g, "").replace(/^\+84/, "0");
@@ -121,10 +123,16 @@
 
       /* Forward to backend when configured */
       if (LEAD_ENDPOINT) {
+        var payload = {
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: "Lead vay von moi: " + lead.ho_ten + " - " + lead.so_dien_thoai,
+          from_name: "VayVonNhanh"
+        };
+        Object.keys(lead).forEach(function (k) { payload[k] = lead[k]; });
         fetch(LEAD_ENDPOINT, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(lead)
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(payload)
         }).catch(function () {});
       }
 
@@ -132,9 +140,8 @@
       // eslint-disable-next-line no-console
       console.log("[LEAD_JSONL] " + JSON.stringify(lead));
 
-      /* Clipboard fallback: lead copied even if backend endpoint is down
-         (e.g. FormSubmit 403 before owner activation) — operator pastes
-         into Zalo, zero lead loss. */
+      /* Clipboard fallback: lead copied even if the form backend is down —
+         the visitor can paste it into Zalo, zero lead loss. */
       try {
         var summary = "LEAD " + lead.ho_ten + " | " + lead.so_dien_thoai
           + " | " + lead.nhu_cau + " | " + lead.nguon_trang
@@ -145,9 +152,8 @@
       if (box) {
         box.style.display = "block";
         if (!box.querySelector("[data-zalo-link]")) {
-          /* R3-close-the-loop: clipboard already holds lead + utm_campaign —
-             tell the user to paste it so the manual Zalo path keeps
-             video attribution (backend FormSubmit still pending activation). */
+          /* Clipboard already holds lead + utm_campaign — manual Zalo path
+             keeps video attribution if the email notification is missed. */
           var hint = document.createElement("p");
           hint.textContent = "Thông tin của bác đã copy sẵn — mở Zalo và DÁN vào khung chat để em tư vấn ngay nhé!";
           box.appendChild(hint);
