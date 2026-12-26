@@ -90,6 +90,7 @@ tr:nth-child(even) td{background:#faf8f2}
 .post h2{font-size:1.3rem;margin-bottom:4px}
 .post .post-meta{color:var(--muted);font-size:.85rem;margin-bottom:12px}
 .post h3{font-family:var(--font-body);font-size:1.02rem;color:var(--navy-2);margin:14px 0 6px}
+main a:not([class]),.post a:not([class]){text-decoration:underline;text-underline-offset:.18em}
 
 /* Forms */
 .form-card{background:#fff;border-radius:var(--radius);border:1px solid var(--line);box-shadow:var(--shadow);padding:32px;max-width:640px;margin:0 auto}
