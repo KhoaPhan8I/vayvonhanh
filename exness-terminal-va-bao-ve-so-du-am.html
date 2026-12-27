@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://khoaphan8i.github.io/vayvonhanh/exness-terminal-va-bao-ve-so-du-am.html">
+<title>Exness Terminal, Flexible HMR và Bảo vệ số dư âm: 3 cơ chế quản trị rủi ro cần biết — VayVốnNhanh</title>
+<meta name="description" content="Exness Terminal, Yêu cầu ký quỹ cao hơn (HMR) linh hoạt và Bảo vệ số dư âm theo Trung tâm Hỗ trợ Exness: mỗi cơ chế làm gì, không làm gì, và cách kiểm tra trạng thái trong Khu vực Cá nhân.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Exness Terminal, Flexible HMR và Bảo vệ số dư âm: 3 cơ chế quản trị rủi ro cần biết">
+<meta property="og:description" content="Exness Terminal là gì, khi nào yêu cầu ký quỹ tăng (HMR, Flexible HMR) và Bảo vệ số dư âm bảo vệ đến đâu — giải thích theo tài liệu Trung tâm Hỗ trợ Exness.">
+<meta property="og:url" content="https://khoaphan8i.github.io/vayvonhanh/exness-terminal-va-bao-ve-so-du-am.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://khoaphan8i.github.io/vayvonhanh/index.html"},
+        {"@type": "ListItem", "position": 2, "name": "Kiến thức", "item": "https://khoaphan8i.github.io/vayvonhanh/kien-thuc.html"},
+        {"@type": "ListItem", "position": 3, "name": "Exness Terminal, Flexible HMR và Bảo vệ số dư âm", "item": "https://khoaphan8i.github.io/vayvonhanh/exness-terminal-va-bao-ve-so-du-am.html"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "Exness Terminal có cần cài đặt không, và có chạy EA không?", "acceptedAnswer": {"@type": "Answer", "text": "Không cần cài đặt: Exness Terminal chạy trên trình duyệt, mở bằng cách bấm Trade trên một tài khoản MT5 trong Khu vực Cá nhân. Nền tảng không hỗ trợ giao dịch tự động; chỉ MetaTrader 4 và MetaTrader 5 bản máy tính chạy được chuyên gia tư vấn (EA)."}},
+        {"@type": "Question", "name": "HMR là gì và kéo dài bao lâu?", "acceptedAnswer": {"@type": "Answer", "text": "HMR là khoảng thời gian nền tảng yêu cầu ký quỹ cao hơn, thường bằng cách giới hạn đòn bẩy. Với đa số công cụ, lệnh mở trong vòng 15 phút trước đến 90 giây sau một tin tức tác động cao chịu HMR; HMR cũng áp dụng trước và sau khi thị trường nghỉ cuối tuần, ngày lễ hoặc ngắt quãng hằng ngày. Thời gian khác nhau theo công cụ và có thể thay đổi."}},
+        {"@type": "Question", "name": "Flexible HMR có tắt được không?", "acceptedAnswer": {"@type": "Answer", "text": "Có. Flexible HMR được bật mặc định và bạn có thể tắt trong Khu vực Cá nhân để quay về quy tắc HMR tiêu chuẩn; khi đó tài khoản ở trạng thái Extended HMR với các yêu cầu ký quỹ cao hơn quanh tin tức tác động cao, cuối tuần và ngắt quãng hằng ngày. Trạng thái HMR Free hay Extended HMR được cập nhật tự động, không đổi được thủ công."}},
+        {"@type": "Question", "name": "Bảo vệ số dư âm có nghĩa là tôi không mất tiền đúng không?", "acceptedAnswer": {"@type": "Answer", "text": "Không. Bảo vệ số dư âm chỉ đặt lại số dư về 0 khi stop out khiến tài khoản âm, tức là bạn không nợ phần vượt quá số tiền đã nạp. Toàn bộ số tiền đã nạp vẫn có thể mất, và trường hợp equity âm nhưng số dư còn dương trong khi vẫn còn lệnh mở không được cơ chế này xử lý."}},
+        {"@type": "Question", "name": "Stop out ở Exness xảy ra khi nào?", "acceptedAnswer": {"@type": "Answer", "text": "Khi mức ký quỹ (equity ÷ ký quỹ × 100%) chạm mức stop out 0%, tức equity về 0; các lệnh bị đóng bắt đầu từ lệnh lỗ nhiều nhất. Mức cảnh báo ký quỹ (margin call) là 60% với Standard và Standard Cent, 30% với Pro, Raw Spread và Zero. Stop Out Protection có thể giúp trì hoãn stop out nhưng không phải lúc nào cũng sẵn có."}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+
+<body>
+<header class="site-header">
+<nav class="nav" aria-label="Điều hướng chính">
+<a class="brand" href="index.html">VayVốn<span>Nhanh</span></a>
+<button class="menu-btn" aria-expanded="false" aria-label="Mở menu">☰</button>
+<ul class="nav-links">
+<li><a href="index.html">Trang chủ</a></li>
+<li><a href="goi-vay.html">Gói vay</a></li>
+<li><a href="kien-thuc.html" class="active">Kiến thức</a></li>
+<li><a href="lien-he.html">Liên hệ</a></li>
+<li><a href="index.html#dang-ky" class="nav-cta">Đăng ký tư vấn</a></li>
+</ul>
+</nav>
+</header>
+
+<main>
+<section class="hero" style="padding:52px 0 44px">
+<div class="container">
+<div class="hero-inner">
+<span class="hero-badge">Cập nhật 12/2026 • Đọc 7 phút</span>
+<h1>Exness Terminal, Flexible HMR và Bảo vệ số dư âm: <em>3 cơ chế</em> cần hiểu đúng</h1>
+<p class="lead">Exness Terminal là nền tảng giao dịch trên trình duyệt; HMR và bản linh hoạt của nó cho biết khi nào ký quỹ có thể tăng; Bảo vệ số dư âm giới hạn khoản nợ khi lệnh bị tự động đóng, nhưng không giữ được số tiền đã nạp — tất cả giải thích theo tài liệu Trung tâm Hỗ trợ Exness.</p>
+<div class="hero-ctas">
+<a class="btn btn-gold" href="#hmr">Khi nào ký quỹ tăng</a>
+<a class="btn btn-outline" href="#bao-ve-so-du-am">Bảo vệ số dư âm</a>
+</div>
+<div class="hero-trust">
+<span><strong>3</strong> cơ chế</span>
+<span><strong>6</strong> bảng</span>
+<span><strong>5</strong> câu hỏi thường gặp</span>
+</div>
+</div>
+</div>
+</section>
+
+
+<section>
+<div class="container">
+
+<article class="post reveal" id="exness-terminal">
+<h2>Exness Terminal là gì và làm được gì?</h2>
+<p>Exness Terminal là nền tảng giao dịch Exness tự xây dựng cho tài khoản MT5 (thật và demo), chạy trên trình duyệt, không cần cài đặt. Để mở: đăng nhập Khu vực Cá nhân (PA), bấm Trade trên một tài khoản MT5 rồi chọn Exness Terminal. Ở một số khu vực, tài khoản MT5 không được hỗ trợ trên Exness Terminal.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Tính năng</th><th>Mô tả theo Trung tâm Hỗ trợ</th></tr></thead>
+<tbody>
+<tr><td>Vào lệnh</td><td>Mua bán từ danh sách công cụ, form lệnh hoặc biểu đồ; đặt lệnh chờ và cảnh báo giá</td></tr>
+<tr><td>Risk calculator</td><td>Nhập mức rủi ro, stop loss, take profit để nền tảng tính khối lượng lô</td></tr>
+<tr><td>Đóng lệnh</td><td>Đóng một phần, đóng bằng lệnh đối chiều, đóng tất cả lệnh (Close all)</td></tr>
+<tr><td>Biểu đồ</td><td>TradingView, 10 khung thời gian, hơn 100 chỉ báo, 50 công cụ vẽ, tối đa 8 biểu đồ, phát lại biểu đồ</td></tr>
+<tr><td>Watchlist và thông báo</td><td>Biểu tượng ba vạch đỏ báo công cụ đang chịu HMR; thông báo đẩy về margin call và lệnh đóng</td></tr>
+</tbody>
+</table>
+</div>
+<p>Điều Terminal không làm được: theo bảng so sánh nền tảng của Exness, Exness Terminal không hỗ trợ giao dịch tự động — chỉ MetaTrader 4 và MetaTrader 5 bản máy tính mới chạy được chuyên gia tư vấn (EA).</p>
+</article>
+<article class="post reveal" id="hmr">
+<h2>Yêu cầu ký quỹ cao hơn (HMR): khi nào ký quỹ tăng?</h2>
+<p>HMR là các khoảng thời gian nền tảng yêu cầu ký quỹ cao hơn, thường bằng cách giới hạn đòn bẩy, nhằm giảm rủi ro trước các biến động của thị trường.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Tình huống</th><th>Thời gian áp dụng</th></tr></thead>
+<tbody>
+<tr><td>Tin tức tác động cao</td><td>Với đa số công cụ, lệnh mở trong vòng 15 phút trước đến 90 giây sau khi tin được công bố</td></tr>
+<tr><td>Nghỉ cuối tuần và ngày lễ (vàng thuộc nhóm “các công cụ còn lại”)</td><td>3 giờ trước khi thị trường đóng và 1 giờ sau khi mở lại</td></tr>
+<tr><td>Ngắt quãng hằng ngày</td><td>Vàng (XAU): 30 phút trước và 10 phút sau</td></tr>
+</tbody>
+</table>
+</div>
+<p>Thời kỳ HMR khác nhau theo công cụ và có thể thay đổi; sau khi HMR kết thúc, ký quỹ được tính lại tự động.</p>
+<p>Trong thời kỳ HMR, mỗi nhóm công cụ có mức đòn bẩy riêng; nếu đòn bẩy tài khoản thấp hơn mức đòn bẩy HMR thì ký quỹ tính theo đòn bẩy tài khoản. Lưu ý: hai bài của Trung tâm Hỗ trợ (HMR và “Hàng hóa”) ghi hai khoảng đòn bẩy khác nhau cho XAUUSD, nên hãy kiểm tra bảng hiện hành.</p>
+<p>Ví dụ minh họa: giả định 0,10 lô XAUUSD, giá 3.000 USD/oz (giá trị danh nghĩa 30.000 USD) và đòn bẩy HMR 1:100; ký quỹ = 30.000 ÷ đòn bẩy áp dụng.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Tình huống</th><th>Đòn bẩy tính ký quỹ</th><th>Ký quỹ cho 0,10 lô</th></tr></thead>
+<tbody>
+<tr><td>Bình thường, tài khoản 1:500</td><td>1:500</td><td>60,00 USD</td></tr>
+<tr><td>Trong HMR, tài khoản 1:500</td><td>1:100</td><td>300,00 USD</td></tr>
+<tr><td>Trong HMR, tài khoản 1:50 (thấp hơn mức HMR)</td><td>1:50</td><td>600,00 USD</td></tr>
+</tbody>
+</table>
+</div>
+<p>Cùng lệnh đó cần thêm 240,00 USD ký quỹ. Trong thời kỳ HMR, mở lệnh mới hoặc sửa lệnh có thể bị giới hạn và lệnh đang mở có thể bị tác động. Dấu hiệu đang trong HMR: biểu ngữ HMR trên biểu đồ Exness Terminal và Exness Trade; cửa sổ New Order hiển thị đòn bẩy được dùng để tính ký quỹ.</p>
+</article>
+<article class="post reveal" id="flexible-hmr">
+<h2>Flexible HMR: hai trạng thái HMR Free và Extended HMR</h2>
+<p>Flexible HMR (HMR linh hoạt) tự động điều chỉnh yêu cầu ký quỹ trong các giai đoạn thị trường biến động. Tùy điều kiện của bạn, bạn có thể không chịu mức tăng ký quỹ tiêu chuẩn (HMR Free) hoặc chịu yêu cầu ký quỹ cao hơn quanh một số sự kiện (Extended HMR).</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Trạng thái</th><th>Ý nghĩa theo bài hướng dẫn của Exness</th></tr></thead>
+<tbody>
+<tr><td>HMR Free</td><td>Không có yêu cầu ký quỹ cao hơn trong hầu hết trường hợp; với các sự kiện kinh tế lớn, ký quỹ vẫn có thể tăng trong thời gian ngắn</td></tr>
+<tr><td>Extended HMR</td><td>Yêu cầu ký quỹ cao hơn có thể áp dụng quanh tin tức tác động cao, cuối tuần và ngắt quãng hằng ngày</td></tr>
+</tbody>
+</table>
+</div>
+<p>Trạng thái HMR được xem xét hằng ngày, cập nhật tự động theo hoạt động giao dịch và rủi ro thị trường, không đổi được thủ công. Flexible HMR được bật mặc định; bạn có thể tắt trong PA để quay về quy tắc HMR tiêu chuẩn, khi đó tài khoản ở trạng thái Extended HMR kèm các hạn chế ký quỹ. Cơ chế này không áp dụng cho tài khoản Standard Cent, cổ phiếu và một số chỉ số.</p>
+<p>Flexible HMR điều chỉnh ký quỹ, không điều chỉnh thanh khoản: trong biến động cực đoan hoặc khi thanh khoản giảm, lệnh vẫn có thể bị từ chối (lỗi “Exposure limit reached”), kể cả khi bạn đang ở trạng thái HMR Free và có đủ tiền. Khi bạn đóng một vế của vị thế đối ứng, vế còn lại cần ký quỹ đầy đủ — nếu đang trong HMR, ký quỹ có thể tăng đáng kể.</p>
+</article>
+<article class="post reveal" id="bao-ve-so-du-am">
+<h2>Bảo vệ số dư âm (Negative Balance Protection): làm gì và không làm gì</h2>
+<p>Bảo vệ số dư âm (Negative Balance Protection, NBP): theo Exness, bạn không mất nhiều hơn số tiền đã nạp vào tài khoản giao dịch. Nếu lệnh bị stop out mà số dư tài khoản âm, số dư sẽ được đặt lại về 0 tự động, thường ngay sau stop out, chỉ khi mọi lệnh đã bị đóng bởi stop out và số dư đang âm.</p>
+<p>Ví dụ minh họa của Exness: số dư 100,00 USD, lỗ khi stop out 150,00 USD.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Bước</th><th>Số tiền</th></tr></thead>
+<tbody>
+<tr><td>Số dư trước stop out</td><td>100,00 USD</td></tr>
+<tr><td>Lỗ khi các lệnh bị đóng bởi stop out</td><td>-150,00 USD</td></tr>
+<tr><td>Số dư sau khi trừ lỗ</td><td>-50,00 USD</td></tr>
+<tr><td>Sau khi NBP đặt lại</td><td>0,00 USD</td></tr>
+<tr><td>Phần nợ được xóa</td><td>50,00 USD</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>NBP không làm gì:</strong> nó không ngăn bạn mất tiền đã nạp — trong ví dụ trên, 100 USD đã nạp vẫn mất toàn bộ; NBP chỉ xóa phần nợ 50 USD vượt quá số nạp. NBP cũng không xử lý trường hợp equity âm nhưng số dư còn dương trong khi vẫn còn lệnh mở. Ví dụ minh họa của Exness với 1 lô mua và 1 lô bán XAUUSD đang mở (vị thế hedged): khi Stop Out Protection đang hoạt động, stop out có thể bị trì hoãn, nên số dư vẫn dương trong khi equity đã âm:</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Bước</th><th>Số tiền</th></tr></thead>
+<tbody>
+<tr><td>Số dư, với 1 lô mua và 1 lô bán XAUUSD đang mở</td><td>1.000,00 USD</td></tr>
+<tr><td>Lãi lỗ ròng của cặp lệnh</td><td>-1.050,00 USD</td></tr>
+<tr><td>Equity hiện tại: 1.000,00 + (-1.050,00)</td><td>-50,00 USD</td></tr>
+<tr><td>Nạp thêm</td><td>+ 100,00 USD</td></tr>
+<tr><td>Số dư mới</td><td>1.100,00 USD</td></tr>
+<tr><td>Equity mới: 1.100,00 + (-1.050,00)</td><td>50,00 USD</td></tr>
+</tbody>
+</table>
+</div>
+<p>Vì lệnh vẫn còn mở nên chưa có thao tác đặt về 0: khoản equity âm 50 USD bị trừ vào tiền nạp, 100,00 USD nạp vào chỉ còn lại 50,00 USD equity. Exness khuyên đợi số dư âm được đặt về 0 rồi mới nạp tiền; nếu cần giao dịch ngay thì tạo tài khoản giao dịch mới.</p>
+</article>
+<article class="post reveal" id="stop-out">
+<h2>Stop out, margin call và Stop Out Protection: các mốc cần biết</h2>
+<p>Stop out là việc lệnh bị tự động đóng khi mức ký quỹ (margin level = equity ÷ ký quỹ × 100%) chạm mức stop out 0%, tức khi equity về 0; các lệnh bị đóng bắt đầu từ lệnh lỗ nhiều nhất. Mức cảnh báo ký quỹ (margin call) trước đó là 60% với Standard và Standard Cent, 30% với Pro, Raw Spread và Zero. Stop Out Protection giúp trì hoãn và đôi khi tránh hẳn stop out nhưng không phải lúc nào cũng sẵn có; trạng thái xem trong PA tại Trading conditions.</p>
+<p>Đòn bẩy nằm ở gốc của vấn đề. Ví dụ minh họa của Exness về USDCHF: tài khoản 100 USD với đòn bẩy 1:500 mở được 0,5 lô (ký quỹ 100,00 USD), và thị trường đi ngược 1% khiến lỗ lên tới 500,00 USD. Với đòn bẩy 1:50, cùng ký quỹ 100,00 USD chỉ mở được 0,05 lô; cùng mức giảm 1%, lỗ là 50,00 USD và equity còn 50,00 USD. Xem thêm: <a href="cach-tinh-phi-swap-va-spread-vang-xauusd-exness.html">Cách tính spread, pip, margin và swap vàng XAUUSD</a>.</p>
+</article>
+<article class="post reveal">
+<h2>Đọc thêm</h2>
+<ul>
+<li><a href="don-bay-exness-la-gi.html">Đòn bẩy Exness là gì?</a> — cách đòn bẩy tác động đến ký quỹ và stop out.</li>
+<li><a href="cach-tinh-phi-swap-va-spread-vang-xauusd-exness.html">Cách tính spread, pip, margin và swap vàng XAUUSD</a> — ví dụ tính ký quỹ XAUUSD theo đòn bẩy.</li>
+<li><a href="huong-dan-mo-tai-khoan-demo-exness.html">Hướng dẫn mở tài khoản Demo Exness</a> — luyện tập trên tài khoản demo với Exness Terminal.</li>
+<li><a href="so-sanh-tai-khoan-exness.html">So sánh 5 loại tài khoản Exness</a> — đặc điểm từng loại tài khoản.</li>
+<li><a href="exness-cho-nguoi-moi.html">Exness cho người mới</a> — đăng ký, xác minh và các bước bắt đầu.</li>
+</ul>
+</article>
+<article class="post reveal">
+<h2>Câu hỏi thường gặp</h2>
+<div class="faq">
+<div class="faq-item"><button class="faq-q" aria-expanded="false">Exness Terminal có cần cài đặt không, và có chạy EA không? <span>+</span></button><div class="faq-a"><p>Không cần cài đặt: Exness Terminal chạy trên trình duyệt, mở bằng cách bấm Trade trên một tài khoản MT5 trong Khu vực Cá nhân. Nền tảng không hỗ trợ giao dịch tự động; chỉ MetaTrader 4 và MetaTrader 5 bản máy tính chạy được chuyên gia tư vấn (EA).</p></div></div>
+<div class="faq-item"><button class="faq-q" aria-expanded="false">HMR là gì và kéo dài bao lâu? <span>+</span></button><div class="faq-a"><p>HMR là khoảng thời gian nền tảng yêu cầu ký quỹ cao hơn, thường bằng cách giới hạn đòn bẩy. Với đa số công cụ, lệnh mở trong vòng 15 phút trước đến 90 giây sau một tin tức tác động cao chịu HMR; HMR cũng áp dụng trước và sau khi thị trường nghỉ cuối tuần, ngày lễ hoặc ngắt quãng hằng ngày. Thời gian khác nhau theo công cụ và có thể thay đổi.</p></div></div>
+<div class="faq-item"><button class="faq-q" aria-expanded="false">Flexible HMR có tắt được không? <span>+</span></button><div class="faq-a"><p>Có. Flexible HMR được bật mặc định và bạn có thể tắt trong Khu vực Cá nhân để quay về quy tắc HMR tiêu chuẩn; khi đó tài khoản ở trạng thái Extended HMR với các yêu cầu ký quỹ cao hơn quanh tin tức tác động cao, cuối tuần và ngắt quãng hằng ngày. Trạng thái HMR Free hay Extended HMR được cập nhật tự động, không đổi được thủ công.</p></div></div>
+<div class="faq-item"><button class="faq-q" aria-expanded="false">Bảo vệ số dư âm có nghĩa là tôi không mất tiền đúng không? <span>+</span></button><div class="faq-a"><p>Không. Bảo vệ số dư âm chỉ đặt lại số dư về 0 khi stop out khiến tài khoản âm, tức là bạn không nợ phần vượt quá số tiền đã nạp. Toàn bộ số tiền đã nạp vẫn có thể mất, và trường hợp equity âm nhưng số dư còn dương trong khi vẫn còn lệnh mở không được cơ chế này xử lý.</p></div></div>
+<div class="faq-item"><button class="faq-q" aria-expanded="false">Stop out ở Exness xảy ra khi nào? <span>+</span></button><div class="faq-a"><p>Khi mức ký quỹ (equity ÷ ký quỹ × 100%) chạm mức stop out 0%, tức equity về 0; các lệnh bị đóng bắt đầu từ lệnh lỗ nhiều nhất. Mức cảnh báo ký quỹ (margin call) là 60% với Standard và Standard Cent, 30% với Pro, Raw Spread và Zero. Stop Out Protection có thể giúp trì hoãn stop out nhưng không phải lúc nào cũng sẵn có.</p></div></div>
+</div>
+</article>
+<article class="post reveal" style="border:1px solid var(--line)">
+<h2>Lưu ý pháp lý và trách nhiệm</h2>
+<p><strong>Nội dung bài viết mang tính giáo dục và tham khảo, không phải tư vấn tài chính hay khuyến nghị đầu tư.</strong> Các cơ chế Exness Terminal, HMR, Flexible HMR, Stop Out Protection và Bảo vệ số dư âm được nêu theo tài liệu công khai của Exness tại thời điểm truy cập; cách áp dụng và tính khả dụng có thể thay đổi theo khu vực, điều kiện thị trường, hoạt động giao dịch và thời điểm. <strong>Cảnh báo rủi ro:</strong> giao dịch CFD/ngoại hối có đòn bẩy có rủi ro cao; CFD là sản phẩm phức tạp và có thể không phù hợp với mọi người; bạn có thể mất toàn bộ số tiền đã nạp; chỉ giao dịch bằng tiền nhàn rỗi, không dùng tiền vay.</p>
+</article>
+<article class="post reveal">
+<h2>Nguồn tham khảo</h2>
+<p>Đọc ngày 2026-12-27 từ Trung tâm Hỗ trợ chính thức của Exness (get.exness.help):</p>
+<ul>
+<li><a href="https://get.exness.help/hc/vi/articles/360013671560" target="_blank" rel="noopener nofollow">Thiết bị đầu cuối Exness: Hướng dẫn giao dịch — tính năng Exness Terminal</a></li>
+<li><a href="https://get.exness.help/hc/vi/articles/360008194992" target="_blank" rel="noopener nofollow">Nền tảng giao dịch khả dụng — bảng so sánh nền tảng</a></li>
+<li><a href="https://get.exness.help/hc/vi/articles/360019530859" target="_blank" rel="noopener nofollow">Sử dụng hệ thống cố vấn (EA) — EA chỉ chạy trên MetaTrader bản máy tính</a></li>
+<li><a href="https://get.exness.help/hc/vi/articles/11087694467484" target="_blank" rel="noopener nofollow">Tôi có thể đổi nền tảng sử dụng cho tài khoản giao dịch của mình không? — nền tảng dùng được cho tài khoản MT5</a></li>
+<li><a href="https://get.exness.help/hc/vi/articles/20618327917596" target="_blank" rel="noopener nofollow">Yêu cầu về ký quỹ cao hơn (HMR) — thời kỳ HMR và đòn bẩy áp dụng</a></li>
+<li><a href="https://get.exness.help/hc/vi/articles/17854173039388" target="_blank" rel="noopener nofollow">Hàng hóa — thông số HMR của XAUUSD trong bài Hàng hóa</a></li>
+<li><a href="https://get.exness.help/hc/vi/articles/8633865683612" target="_blank" rel="noopener nofollow">Tại sao mức ký quỹ đối với lệnh của tôi lại cao như vậy? — biểu ngữ HMR và cửa sổ New Order</a></li>
+<li><a href="https://get.exness.help/hc/vi/articles/360014504992" target="_blank" rel="noopener nofollow">Ký quỹ — công thức ký quỹ</a></li>
+<li><a href="https://get.exness.help/hc/vi/articles/23698837036444" target="_blank" rel="noopener nofollow">Yêu cầu ký quỹ cao linh hoạt (FHMR) — Flexible HMR, HMR Free và Extended HMR</a></li>
+<li><a href="https://get.exness.help/hc/vi/articles/18055126006044" target="_blank" rel="noopener nofollow">Bảo vệ khỏi số dư âm — Bảo vệ số dư âm và các ví dụ</a></li>
+<li><a href="https://get.exness.help/hc/vi/articles/17685808714140" target="_blank" rel="noopener nofollow">Ngưng giao dịch 0%/Bảo vệ khỏi ngưng giao dịch — stop out 0% và Stop Out Protection</a></li>
+<li><a href="https://get.exness.help/hc/vi/articles/360014693340" target="_blank" rel="noopener nofollow">Mức độ cảnh báo mức tiền ký quỹ và ngưng giao dịch theo loại tài khoản giao dịch — mức margin call và stop out theo loại tài khoản</a></li>
+<li><a href="https://get.exness.help/hc/vi/articles/4402645127186" target="_blank" rel="noopener nofollow">Điều gì khiến lệnh của tôi tự động đóng — trình tự đóng lệnh khi stop out</a></li>
+<li><a href="https://get.exness.help/hc/vi/articles/360011550959" target="_blank" rel="noopener nofollow">Đòn bẩy tác động thế nào đến tình trạng ngưng giao dịch — đòn bẩy tác động thế nào đến stop out</a></li>
+<li><a href="https://get.exness.help/hc/vi/articles/17537777171996" target="_blank" rel="noopener nofollow">Khu vực Cá nhân: Các lợi ích của Exness — xem trạng thái các lợi ích trong Khu vực Cá nhân</a></li>
+</ul>
+</article>
+
+<p class="affiliate-disclosure">Bài viết chứa link đối tác của Exness; chúng tôi có thể nhận hoa hồng khi bạn đăng ký qua link này, không làm thay đổi chi phí của bạn. Trang này không thuộc sở hữu hoặc vận hành bởi Exness. Giao dịch CFD là sản phẩm phức tạp, có rủi ro cao và có thể không phù hợp với mọi người; bạn có thể mất toàn bộ số tiền đã nạp.</p>
+<p><a class="btn btn-outline" href="https://track.exness.com/a/rk7rnl25jp?ex_ol=1&amp;sub_id=seo-vayvonhanh-exness-terminal-va-bao-ve-so-du-am&amp;utm_source=vayvonhanh&amp;utm_medium=seo&amp;utm_campaign=exness-terminal-va-bao-ve-so-du-am" target="_blank" rel="nofollow sponsored noopener noreferrer">Đăng ký Exness để trải nghiệm Exness Terminal</a> — liên kết tiếp thị, giao dịch có rủi ro, có thể mất toàn bộ vốn đã nạp.</p>
+
+</div>
+</section>
+
+<section id="dang-ky" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+<div class="container">
+<div class="form-card reveal">
+<h2>Gói Tư Vấn Vay 24h — Miễn Phí</h2>
+<p>Để lại số điện thoại — chuyên viên gọi lại trong <strong>15 phút</strong> (giờ hành chính), kèm <strong>check CIC + bảng tính hạn mức và tổng chi phí khoản vay</strong>. Không phí trước, hồ sơ không đạt nói rõ lý do.</p>
+<div class="form-ok" role="status">Đã nhận đăng ký! Chúng tôi sẽ gọi lại trong 15 phút (giờ hành chính).</div>
+<form class="lead-form" novalidate>
+<div class="field">
+<label for="ho_ten">Họ và tên</label>
+<input type="text" id="ho_ten" name="ho_ten" placeholder="VD: Nguyễn Văn An" autocomplete="name">
+<p class="error">Vui lòng nhập họ tên.</p>
+</div>
+<div class="field">
+<label for="so_dien_thoai">Số điện thoại</label>
+<input type="tel" id="so_dien_thoai" name="so_dien_thoai" placeholder="VD: 0901234567" autocomplete="tel">
+<p class="error">Số điện thoại Việt Nam chưa đúng (10 số, bắt đầu bằng 03/05/07/08/09).</p>
+</div>
+<div class="field">
+<label for="nhu_cau">Nhu cầu vay</label>
+<select id="nhu_cau" name="nhu_cau">
+<option value="vay_theo_luong">Vay theo lương (đến 500 triệu)</option>
+<option value="vay_theo_cavet_xe">Vay theo cà vẹt xe (giữ xe, 15 phút)</option>
+<option value="vay_theo_hoa_don_dien_nuoc">Vay theo hóa đơn điện</option>
+<option value="vay_theo_bhnt">Vay theo bảo hiểm nhân thọ</option>
+<option value="vay_theo_hop_dong_tin_dung_cu">Vay thêm khi đang trả góp</option>
+<option value="vay_theo_sao_ke_tai_khoan_ngan_hang">Vay theo sao kê (freelancer)</option>
+<option value="vay_theo_bhyt">Vay theo thẻ BHYT công ty</option>
+<option value="sang_ngang_the_tin_dung">Sang ngang thẻ tín dụng</option>
+<option value="mo_the_tin_dung_moi">Mở thẻ tín dụng mới (miễn lãi 45-55 ngày)</option>
+<option value="vay_tieu_thuong_ho_kinh_doanh">Vay tiểu thương / hộ kinh doanh</option>
+<option value="tu_van_no_xau_cic">Kiểm tra nợ xấu CIC miễn phí</option>
+</select>
+</div>
+<input class="hp" type="text" name="website_url" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn btn-gold" type="submit" style="width:100%">Gửi đăng ký — gọi lại trong 15 phút</button>
+<p class="form-note">Bằng việc gửi form, bạn đồng ý để chúng tôi liên hệ tư vấn. Thông tin được bảo mật, không chia sẻ cho bên thứ ba.</p>
+</form>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container">
+<div class="footer-grid">
+<div><h4>VayVốnNhanh</h4><p>Kiến thức vay vốn thực chiến — đọc trước khi ký bất kỳ hợp đồng nào.</p></div>
+<div><h4>Gói vay</h4><p><a href="index.html">Trang chủ</a><br><a href="goi-vay.html">So sánh 11 gói vay</a><br><a href="kien-thuc.html">Bài kiến thức</a><br><a href="lien-he.html">Liên hệ</a></p></div>
+<div><h4>Hỗ trợ</h4><p><a href="index.html#dang-ky">Đăng ký tư vấn</a><br><a href="lien-he.html">Chat Zalo</a><br><a href="https://track.exness.com/a/rk7rnl25jp?ex_ol=1&amp;sub_id=seo-vayvonhanh-exness-terminal-va-bao-ve-so-du-am&amp;utm_source=vayvonhanh&amp;utm_medium=seo&amp;utm_campaign=exness-terminal-va-bao-ve-so-du-am" target="_blank" rel="sponsored noopener">Exness — tài khoản Cent</a></p>
+<p class="partner-note" style="font-size:.85rem;line-height:1.55;margin:10px 0 0">Link đối tác: chúng tôi có thể nhận hoa hồng nếu bạn đăng ký và giao dịch đủ điều kiện, không làm thay đổi chi phí của bạn. Trang này không thuộc sở hữu hoặc vận hành bởi Exness. Giao dịch CFD là sản phẩm phức tạp, có rủi ro cao và có thể không phù hợp với mọi người; bạn có thể mất toàn bộ số tiền đã nạp.</p></div>
+</div>
+<div class="footer-bottom">© 2026 VayVốnNhanh — Tư vấn miễn phí. Vay vốn có trách nhiệm: cân nhắc khả năng trả nợ trước khi ký hợp đồng. Nội dung mang tính giáo dục, không phải tư vấn tài chính.</div>
+</div>
+</footer>
+<script src="assets/js/main.js?v=20261215-cta"></script>
+</body>
+</html>
